@@ -2,6 +2,7 @@ use std::fs::File;
 use std::path::PathBuf;
 
 use anyhow::Context;
+use cab_superewald::Cabinet;
 use clap::Parser;
 
 #[derive(Parser, Debug)]
@@ -14,8 +15,8 @@ fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
 
     let input_file = File::open(cli.path)?;
-    let cabinet = cab::Cabinet::new(input_file)
-        .context("Failed to open cabinet file")?;
+    let cabinet =
+        Cabinet::new(input_file).context("Failed to open cabinet file")?;
     for (index, folder) in cabinet.folder_entries().enumerate() {
         println!("Folder #{}:", index);
         println!("  compression_type = {:?}", folder.compression_type());

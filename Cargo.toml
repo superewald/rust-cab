@@ -1,10 +1,10 @@
 [package]
-name = "cab"
-version = "0.6.0"
+name = "cab-superewald"
+version = "0.6.1"
 edition = '2024'
 authors = ["Matthew D. Steele <mdsteele@alum.mit.edu>"]
 description = "Read/write Windows cabinet (CAB) files"
-repository = "https://github.com/mdsteele/rust-cab"
+repository = "https://github.com/superewald/rust-cab"
 keywords = ["archive", "cab", "cabinet", "windows"]
 license = "MIT"
 readme = "README.md"

@@ -28,12 +28,12 @@
 //! Use the `Cabinet` type to read an existing cabinet file:
 //!
 //! ```no_run
-//! use cab;
+//! use cab_superewald;
 //! use std::fs;
 //! use std::io;
 //!
 //! let cab_file = fs::File::open("path/to/cabinet.cab").unwrap();
-//! let mut cabinet = cab::Cabinet::new(cab_file).unwrap();
+//! let mut cabinet = cab_superewald::Cabinet::new(cab_file).unwrap();
 //! // List all files in the cabinet, with file sizes and compression types:
 //! for folder in cabinet.folder_entries() {
 //!     for file in folder.file_entries() {
@@ -59,16 +59,16 @@
 //! `CabinetWriter`, one at a time:
 //!
 //! ```no_run
-//! use cab;
+//! use cab_superewald;
 //! use std::fs;
 //! use std::io;
 //!
-//! let mut cab_builder = cab::CabinetBuilder::new();
+//! let mut cab_builder = cab_superewald::CabinetBuilder::new();
 //! // Add a single file in its own folder:
-//! cab_builder.add_folder(cab::CompressionType::None).add_file("img/foo.jpg");
+//! cab_builder.add_folder(cab_superewald::CompressionType::None).add_file("img/foo.jpg");
 //! // Add several more files, compressed together in a second folder:
 //! {
-//!     let folder = cab_builder.add_folder(cab::CompressionType::MsZip);
+//!     let folder = cab_builder.add_folder(cab_superewald::CompressionType::MsZip);
 //!     folder.add_file("documents/README.txt");
 //!     folder.add_file("documents/license.txt");
 //!     // We can also specify metadata on individual files:
