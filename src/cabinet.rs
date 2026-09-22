@@ -186,16 +186,16 @@ impl<R: Read + Seek> Cabinet<R> {
     /// # use std::io::Write;
     /// # let original_string = lipsum::lipsum(30000);
     /// # let original_bytes = original_string.as_bytes();
-    /// # let mut cab_builder = cab::CabinetBuilder::new();
+    /// # let mut cab_builder = cab_superewald::CabinetBuilder::new();
     /// # cab_builder
-    /// #     .add_folder(cab::CompressionType::None)
+    /// #     .add_folder(cab_superewald::CompressionType::None)
     /// #     .add_file("lorem_ipsum.txt");
     /// # let mut cab_writer = cab_builder.build(Cursor::new(Vec::new())).unwrap();
     /// # while let Some(mut file_writer) = cab_writer.next_file().unwrap() {
     /// #     file_writer.write_all(original_bytes).unwrap();
     /// # }
     /// # let cab_file = cab_writer.finish().unwrap().into_inner();
-    /// # let mut cabinet = cab::Cabinet::new(Cursor::new(cab_file)).unwrap();
+    /// # let mut cabinet = cab_superewald::Cabinet::new(Cursor::new(cab_file)).unwrap();
     /// let mut all_files = cabinet.all_files();
     /// while let Some((file_entry, mut file_reader)) = all_files.next_file() {
     ///     println!("Extracting {}",file_entry.name());

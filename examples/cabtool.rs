@@ -6,7 +6,9 @@ use std::time::UNIX_EPOCH;
 use clap::{Parser, Subcommand};
 use time::{OffsetDateTime, PrimitiveDateTime};
 
-use cab::{Cabinet, CabinetBuilder, CompressionType, FileEntry, FolderEntry};
+use cab_superewald::{
+    Cabinet, CabinetBuilder, CompressionType, FileEntry, FolderEntry,
+};
 
 #[derive(Parser, Debug)]
 #[command(author, about, version)]
